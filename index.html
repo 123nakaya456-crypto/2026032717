@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>文字起こしV2</title>
+    <meta name="theme-color" content="#ffffff">
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="icons/icon-192.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="list-view" class="active">
+        <header>
+            <div class="header-content">
+                <h1>文字起こしV2</h1>
+                <p class="subtitle">Whisperによる高精度オフライン解析</p>
+            </div>
+            <button id="new-note-btn" class="btn primary round">
+                <span class="icon">＋</span> 新規フォルダ
+            </button>
+        </header>
+
+        <main id="notes-list">
+            <!-- フォルダ一覧がここに表示される -->
+            <div id="empty-state" class="empty-state hidden">
+                <div class="empty-icon">📂</div>
+                <p>フォルダがありません。新規作成して録音を開始してください。</p>
+            </div>
+        </main>
+    </div>
+
+    <div id="editor-view" class="hidden">
+        <header class="editor-header">
+            <div class="header-left">
+                <button id="back-btn" class="btn icon-btn">←</button>
+                <input type="text" id="note-title-input" placeholder="フォルダ名を入力...">
+            </div>
+            <div class="header-right">
+                <button id="delete-note-btn" class="btn outline danger">削除</button>
+            </div>
+        </header>
+
+        <div class="editor-info">
+            <span id="note-datetime"></span>
+            <button id="merge-files-btn" class="btn sm outline">全ファイルを結合</button>
+        </div>
+
+        <main class="editor-content">
+            <div id="folder-files-list">
+                <!-- 録音ファイルの一覧が表示される -->
+            </div>
+        </main>
+
+        <footer class="recording-footer">
+            <div id="current-recording-wrapper" class="hidden">
+                <div class="recording-header">
+                    <span class="recording-dot"></span>
+                    <span id="status-text">待機中...</span>
+                </div>
+                <canvas id="visualizer-canvas"></canvas>
+                <textarea id="transcription-text" placeholder="ここに録音内容が表示されます..." disabled></textarea>
+            </div>
+
+            <div class="controls-grid">
+                <div class="main-controls">
+                    <button id="start-btn" class="btn primary lg">録音開始</button>
+                    <button id="stop-btn" class="btn danger lg" disabled>停止</button>
+                </div>
+                <div class="utility-controls">
+                    <button id="copy-btn" class="btn outline sm">全コピー</button>
+                    <button id="share-btn" class="btn outline sm">共有</button>
+                    <button id="download-btn" class="btn outline sm">DL</button>
+                    <button id="dark-mode-btn" class="btn outline sm">省電力</button>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- 省電力モード用オーバーレイ -->
+    <div id="dark-overlay" class="hidden">
+        <div class="dark-content">
+            <span class="recording-dot"></span>
+            <p id="dark-status-text">録音を継続中...</p>
+            <canvas id="dark-visualizer-canvas"></canvas>
+            <p class="hint">省電力モード（画面保護）</p>
+            <button id="exit-dark-btn" class="btn primary">画面表示に戻る</button>
+        </div>
+    </div>
+    
+    <!-- 解析用プログレス表示（モーダル） -->
+    <div id="processing-overlay" class="hidden">
+        <div class="processing-content">
+            <div class="spinner"></div>
+            <h3>AI解析中...</h3>
+            <p id="processing-status">音声を文字に変換しています</p>
+            <div class="progress-bar-bg">
+                <div id="progress-bar-fill" style="width: 0%"></div>
+            </div>
+            <p class="caution">数秒〜数十秒かかる場合があります。このままお待ちください。</p>
+        </div>
+    </div>
+
+    <audio id="global-audio-player" style="display: none;"></audio>
+
+    <script src="script.js" type="module"></script>
+</body>
+</html>
